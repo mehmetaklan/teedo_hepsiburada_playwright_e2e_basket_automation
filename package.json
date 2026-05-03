@@ -1,0 +1,22 @@
+{
+  "name": "hepsiburada_test_automation_case",
+  "version": "1.0.0",
+  "description": "Hepsiburada E2E Test Automation with POM Pattern",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "test:report": "playwright show-report"
+  },
+  "keywords": ["playwright", "e2e", "testing", "POM"],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^25.6.0",
+    "typescript": "^5.3.3"
+  }
+}

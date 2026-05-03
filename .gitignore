@@ -1,0 +1,25 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Node
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Local project docs / analysis files
+CLEANUP.md
+POM_ANALYSIS.md
+REFACTORING_SUMMARY.md
+
+# VS Code
+.vscode/
+
+# Coverage
+coverage/

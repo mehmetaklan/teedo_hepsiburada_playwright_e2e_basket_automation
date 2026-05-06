@@ -32,9 +32,7 @@ test.describe("E2E Sepet Testi (Aynı Sekme)", () => {
     await homePage.clickProduct();
     console.log('✓ Ürüne tıklandı, yönlendirme bekleniyor...');
 
-    // 4. Sayfanın yeni URL'e gitmesini ve yüklenmesini bekle
-    // Hepsiburada'nın reload (yenilenme) işlemini burada yakalıyoruz
-    // await page.waitForLoadState("networkidle");
+
     
     // 5. ProductDetailPage objesini mevcut 'page' ile oluştur
     const detailPage = new ProductDetailPage(page);
@@ -44,17 +42,15 @@ test.describe("E2E Sepet Testi (Aynı Sekme)", () => {
     // 6. Detay sayfasındaki başlığın (ID: product-title-1-undefined) gelmesini bekle
     const detailTitleLocator = page.locator('#product-title-1-undefined[tabindex="0"]');
     
-    // Sayfa hala yükleniyor olabilir, görünür olana kadar bekle
-    //await detailTitleLocator.waitFor({ state: 'visible', timeout: 30000 });
+    await detailTitleLocator.waitFor({ state: 'visible', timeout: 30000 });
 
-   // const actualName = await detailTitleLocator.innerText();
-    ///console.log(`Detay sayfasındaki isim: ${actualName}`);
+    const actualName = await detailPage.getDetailTitle();
+    console.log(`Detay sayfasındaki isim: ${actualName}`);
 
     // Doğrulama: Ana sayfadaki isim detayda geçiyor mu?
-   // expect(actualName.toLowerCase()).toContain(expectedName.toLowerCase());
+    expect(actualName.toLowerCase()).toContain(expectedName.toLowerCase());
 
     // 7. Çerezleri kabul et ve sepete ekle
-    // Not: Detay sayfasında tekrar çerez çıkıyorsa kabul et metodunu çalıştır
     await detailPage.acceptCookies();
     await detailPage.waitPage();
     await detailPage.clickAddToBasket();
@@ -70,10 +66,17 @@ test.describe("E2E Sepet Testi (Aynı Sekme)", () => {
     const checkout = new CheckoutPage(page);
     await checkout.waitForPageLoad();
     
-    await checkout.acceptCookies(); // Sepet sayfasında çerez çıkıyorsa kabul et
+    await checkout.acceptCookies(); 
     // 10. Sepet sayfasında ürün adını doğrula
     const cartProductName = await checkout.getCartProductName();
     console.log(`✓ Sepetteki ürün: ${cartProductName}`);
+
+    if (cartProductName.toLowerCase().includes(expectedName.toLowerCase())) {
+      console.log('✓ Sepetteki ürün adı doğrulandı');
+    } else {
+      console.error(`✗ Sepetteki ürün adı doğrulanamadı. Beklenen: ${expectedName}, Gerçek: ${cartProductName}`);
+    }
+
     // 11. Alışverişi Tamamla
     await checkout.proceedToCheckout();
     // 12. LoginPage objesini mevcut 'page' ile oluştur
@@ -93,7 +96,7 @@ const continueButton = page.locator('xpath=//*[@id="root"]/div/div/div[1]/div[2]
     // 14. MailPage objesini mevcut 'page' ile oluştur
     const mail = new MailPage(page);
     await mail.waitForPageLoad();
-    await mail.acceptCookies(); // Mail sayfasında çerez çıkıyorsa kabul et
+    await mail.acceptCookies(); 
     // 15. Email gir
     await mail.enterEmail(TEST_DATA.testEmail);
     
